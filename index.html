@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select a Color</title>
+</head>
+<style>
+    #chosenColor {
+        display: none;
+        width: 100px;
+        height: 100px;
+        border: 1px solid #000;
+        text-align: center;
+    }
+    .is-red {
+        background-color: red;
+    }
+    .is-blue {
+        background-color: blue;
+    }
+    .is-green {
+        background-color: green;
+    }
+    .is-yellow {
+        background-color: yellow;
+    }
+</style>
+<body>
+    <h1 style="text-align: center;margin-top: 100px;">Select a Color</h1>
+    <div style="text-align: center;">
+        <label for="colors">Choose a color:</label>
+        <select id="pickAColor">
+            <option value="none">Choose a color:</option>
+            <option value="red">Red</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="yellow">Yellow</option>
+            <option value="pink">Pink</option>
+        </select>
+
+        <p>Color picked: <span id="chosenColor"></span></p>
+    </div>
+
+
+    <script>
+        // var colors = ['red', 'blue', 'green', 'yellow'];
+        // var colorOptions = document.getElementById('pickAColor')
+        // colorOptions.addEventListener("change", function(event){
+        //     const colorPicked = event.target.value;
+        //     console.log(colorPicked)
+        //     const chosen = document.getElementById('chosenColor');
+        //     chosen.style.display = 'block';
+        //     chosen.classList.remove('is-red', 'is-blue', 'is-green', 'is-yellow');
+        //     if (colorPicked === 'red') {
+        //         console.log("Red color is picked")
+        //         chosen.classList.add('is-red');
+        //     } else if (colorPicked === 'blue') {
+        //         console.log("Blue color is picked")
+        //         chosen.classList.add('is-blue');
+        //     } else if (colorPicked === 'green') {
+        //         console.log("Green color is picked")
+        //         chosen.classList.add('is-green');
+        //     } else {
+        //         console.log("Yellow color is picked")
+        //         chosen.classList.add('is-yellow');
+        //     }
+        //     })
+
+        // ******* Alternative way *********
+
+        var colorPicker = document.getElementById('pickAColor')
+        console.log(colorPicker)
+
+        colorPicker.addEventListener('change', function (events) {
+            console.log('A color was chosen')
+            var colorPicked = events.target.value
+            console.log(colorPicked)
+
+            var colorChoice = document.getElementById('chosenColor')
+            colorChoice.style.display = 'block'
+            if (colorPicked === 'none') {
+                colorChoice.style.backgroundColor = 'transparent'
+            } else {
+                colorChoice.style.backgroundColor = colorPicked
+            }
+        })
+
+    </script>
+</body>
+</html>
